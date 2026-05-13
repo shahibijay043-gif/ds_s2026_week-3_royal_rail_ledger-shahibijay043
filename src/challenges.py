@@ -1,8 +1,4 @@
-"""Week 3 homework: The Royal Rail Ledger.
-
-Implement the required functions below.
-Use stdlib only.
-"""
+"""Week 3 Homework — The Royal Rail Ledger."""
 
 from __future__ import annotations
 
@@ -36,80 +32,81 @@ class DoublyLinkedList:
         self.tail: DLLNode | None = None
 
 
-# ✅ Build SLL from Python list
 def build_sll_from_list(values: list[int]) -> SinglyLinkedList:
-    sll = SinglyLinkedList()
-    
-    if not values:
-        return sll
+    linked_list = SinglyLinkedList()
 
-    sll.head = SLLNode(values[0])
-    current = sll.head
+    if not values:
+        return linked_list
+
+    linked_list.head = SLLNode(values[0])
+    current = linked_list.head
 
     for value in values[1:]:
         current.next = SLLNode(value)
         current = current.next
 
-    return sll
+    return linked_list
 
 
-# ✅ Convert SLL to Python list
 def sll_to_list(sll: SinglyLinkedList) -> list[int]:
-    result = []
+    result: list[int] = []
     current = sll.head
 
-    while current:
+    while current is not None:
         result.append(current.value)
         current = current.next
 
     return result
 
 
-# ✅ Find first repeated value in SLL
 def find_first_repeat_sll(sll: SinglyLinkedList) -> int | None:
-    seen = set()
+    seen_values: set[int] = set()
     current = sll.head
 
-    while current:
-        if current.value in seen:
+    while current is not None:
+        if current.value in seen_values:
             return current.value
-        seen.add(current.value)
+
+        seen_values.add(current.value)
         current = current.next
 
     return None
 
 
-# ✅ Remove all occurrences from DLL
 def remove_all_from_dll(dll: DoublyLinkedList, target: int) -> None:
     current = dll.head
 
-    while current:
+    while current is not None:
         next_node = current.next
 
         if current.value == target:
-            # Update previous node
-            if current.prev:
+
+            if current.prev is not None:
                 current.prev.next = current.next
             else:
-                dll.head = current.next  # removing head
+                dll.head = current.next
 
-            # Update next node
-            if current.next:
+            if current.next is not None:
                 current.next.prev = current.prev
             else:
-                dll.tail = current.prev  # removing tail
+                dll.tail = current.prev
 
         current = next_node
 
 
-# ✅ Check if DLL is palindrome
 def is_train_palindrome(dll: DoublyLinkedList) -> bool:
     left = dll.head
     right = dll.tail
 
-    while left and right and left != right and left.prev != right:
+    while (
+        left is not None
+        and right is not None
+        and left != right
+        and left.prev != right
+    ):
         if left.value != right.value:
             return False
+
         left = left.next
         right = right.prev
 
